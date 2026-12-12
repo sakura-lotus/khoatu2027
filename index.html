@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khoá tu cho người Việt tại Nhật 2027</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/favicon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+/* Layout idea: one calm column; hero pairs the title with the three dates stacked as large numerals. Palette: spring greens with watercolour washes, gold and velvet red as accents. */
+:root{
+  --paper:#f7fbf0; --paper-2:#e8f4d9; --ink:#142218; --muted:#2e4032;
+  --sakura:#d3ebb6; --sky:#d3ebe0; --sun:#e9c46a; --sun-soft:#f3e7a6; --sun-ink:#5a4200;
+  --lotus:#1f6b27; --lotus-ink:#ffffff; --moss:#245c29; --line:#cfe3b8; --red:#861c1e;
+  --blue:#5fa83a; --blue-soft:#dcefc6; --blue-ink:#20562a; --blue-line:#b6d89a; --wash-op:.9;
+  --ok:#1f6b27; --warn:#684c00;
+  --display:"Fraunces","Noto Serif",Georgia,serif; --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0 0 1em;max-width:65ch}
+a{color:var(--lotus)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--lotus);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.brand{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:18px;align-items:center;font-size:.92rem}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--lotus);color:var(--lotus-ink)!important;font:600 .95rem var(--body);text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:1px solid var(--blue)}
+@media (max-width:640px){.top nav a.hide-sm{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Khoá tu Nhật Bản 2027</a>
+  <nav><a class="hide-sm" href="#chuong-trinh">Chương trình</a><a class="hide-sm" href="#thong-tin">Thông tin</a><a class="btn" href="register.html" style="min-height:38px;padding:0 16px">Đăng ký</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle 460px at 88% 4%,var(--sun-soft) 0,transparent 100%),linear-gradient(180deg,var(--sky) 0%,var(--sakura) 50%,var(--paper) 100%);padding:56px 0 48px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.kicker{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sun-ink);font-weight:600;margin:0 0 14px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:400;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero .lede{margin:20px 0 28px;font-size:1.1rem;color:var(--ink);max-width:48ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.dates{list-style:none;margin:0;padding:0;border-left:4px solid var(--sun);padding-left:22px;display:grid;gap:6px}
+.dates li{display:flex;align-items:baseline;gap:14px}
+.dates b{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;font-variant-numeric:tabular-nums;min-width:2ch}
+.dates span{color:var(--muted);font-size:.95rem}
+.dates small{display:block;margin-top:8px;color:var(--muted)}
+.wash{position:absolute;inset:0;pointer-events:none;filter:url(#wc);opacity:var(--wash-op)}
+.hero .wash,.rhead .wash{-webkit-mask-image:linear-gradient(#000 55%,transparent 100%);mask-image:linear-gradient(#000 55%,transparent 100%)}
+.wash i{position:absolute;display:block;border-radius:48% 52% 45% 55%}
+.wash i:nth-child(1){left:-6%;top:-25%;width:46%;height:95%;background:#a9db7a;opacity:.6}
+.wash i:nth-child(2){left:30%;top:35%;width:40%;height:80%;background:#c6ebb0;opacity:.7}
+.wash i:nth-child(3){right:-8%;top:-30%;width:42%;height:100%;background:#f1e58a;opacity:.6}
+.wash i:nth-child(4){right:14%;bottom:-35%;width:34%;height:75%;background:#9fdcc4;opacity:.5}
+.wash i:nth-child(5){left:6%;bottom:-30%;width:30%;height:65%;background:#d8ef9b;opacity:.65}
+.petal{position:absolute;top:-30px;width:14px;height:18px;background:#e9c46a;border-radius:70% 0 70% 0;opacity:.7;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{0%{transform:translate3d(0,-20px,0) rotate(0)}100%{transform:translate3d(60px,520px,0) rotate(300deg)}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:32px}.hero{padding-top:40px}}
+</style>
+<section class="hero" id="top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70"/><feGaussianBlur stdDeviation="7"/></filter></svg>
+  <div class="wash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <span class="petal" style="left:6%;animation-duration:14s;animation-delay:-3s"></span>
+  <span class="petal" style="left:22%;animation-duration:18s;animation-delay:-9s;width:10px;height:13px"></span>
+  <span class="petal" style="left:47%;animation-duration:16s;animation-delay:-6s"></span>
+  <span class="petal" style="left:68%;animation-duration:20s;animation-delay:-12s;width:11px;height:14px"></span>
+  <span class="petal" style="left:88%;animation-duration:15s;animation-delay:-1s"></span>
+  <div class="wrap">
+    <div>
+      <p class="kicker">Ba ngày, hai đêm trở về với hơi thở</p>
+      <h1>Khoá tu <em>mùa Xuân</em> 2027 cho người Việt tại Nhật</h1>
+      <p class="lede">Thương mời các bạn, các anh chị người Việt đang sống tại Nhật Bản và ở khắp nơi cùng về chùa Đại Ân, Saitama, thực tập đi, đứng, ngồi và ăn cơm trong chánh niệm với quý thầy, quý sư cô Làng Mai và tăng thân Sakura Lotus.</p>
+      <div class="cta"><a class="btn" href="register.html">Đăng ký tham dự</a><a class="btn ghost" href="#chuong-trinh">Xem chương trình</a></div>
+    </div>
+    <ul class="dates" aria-label="Ngày diễn ra">
+      <li><b>01</b><span>Thứ Bảy</span></li>
+      <li><b>02</b><span>Chủ Nhật</span></li>
+      <li><b>03</b><span>Thứ Hai</span></li>
+      <li><small>tháng 5 năm 2027 · trùng kỳ nghỉ Golden Week</small></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+section.block h2{font-size:clamp(1.6rem,3.6vw,2.3rem);margin-bottom:20px;font-weight:400}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border:1px solid var(--blue-line);border-radius:14px;overflow:hidden;background:var(--blue-soft)}
+.facts div{padding:18px 20px;border-right:1px solid var(--blue-line)}
+.facts div:last-child{border-right:0}
+.facts dt{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.facts dd{margin:4px 0 0;font-family:var(--display);font-size:1.2rem;line-height:1.3}
+.facts dd small{display:block;font-family:var(--body);font-size:.88rem;color:var(--muted);margin-top:2px}
+@media (max-width:640px){.facts div{border-right:0;border-bottom:1px solid var(--blue-line)}.facts div:last-child{border-bottom:0}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
+@media (max-width:760px){.two{grid-template-columns:1fr;gap:12px}}
+</style>
+<section class="block" id="gioi-thieu" style="border-top:0">
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>Thời gian</dt><dd>1 – 3 tháng 5, 2027<small>3 ngày 2 đêm</small></dd></div>
+      <div><dt>Địa điểm</dt><dd>Chùa Đại Ân<small>Saitama, Nhật Bản</small></dd></div>
+      <div><dt>Tổ chức</dt><dd>Quý Thầy Cô Làng Mai<small>cùng tăng thân Sakura Lotus</small></dd></div>
+      <div><dt>Chủ đề</dt><dd><span class="tbd">Sẽ thông báo</span></dd></div>
+    </dl>
+    <div class="two">
+      <h2>Một khoảng dừng giữa nhịp sống ở Nhật</h2>
+      <div>
+        <p>Giữa nhịp sống vội vã và nhiều lo toan, chúng ta hiếm khi có cơ hội dừng lại để nhìn sâu vào chính mình. Khoá tu là dịp để cùng nhau tạo nên một không gian yên tĩnh và ấm áp, sống chậm lại, thở sâu hơn, và thực tập đi, đứng, ngồi, cười trong chánh niệm.</p>
+        <p>Khoá tu chào đón các bạn, các anh chị người Việt đang sinh sống, học tập và làm việc tại Nhật Bản, cũng như ở khắp nơi, và các gia đình có trẻ nhỏ. Dù đã từng tham gia hay đây là lần đầu tiên, xin hãy cho mình cơ hội làm bạn tốt của chính mình.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:190px;gap:14px}
+.gal figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--paper-2)}
+.gal figure:first-child{grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:10px;top:10px;max-width:calc(100% - 130px);padding:2px 12px;border-radius:999px;color:#fff;font-size:.85rem;background:rgba(40,45,66,.8)}
+.gal .tag{position:absolute;top:10px;right:10px;padding:1px 10px;border-radius:999px;background:rgba(255,255,255,.88);color:#3a3a3a;font-size:.72rem;font-weight:600}
+@media (max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:140px}.gal figure:first-child{grid-column:span 2;grid-row:span 2}}
+</style>
+<section class="block" id="hinh-anh">
+  <div class="wrap">
+    <h2>Khoá tu năm ngoái</h2>
+    <div class="gal">
+      <figure><img src="photos/photo-1.svg" alt="Cả tăng thân cùng ngồi thiền trong chánh điện"><span class="tag">Ảnh minh hoạ</span><figcaption>Thiền ngồi cùng tăng thân</figcaption></figure>
+      <figure><img src="photos/photo-2.svg" alt="Mọi người thiền hành trên con đường ven chùa"><span class="tag">Ảnh minh hoạ</span><figcaption>Thiền hành</figcaption></figure>
+      <figure><img src="photos/photo-3.svg" alt="Bữa cơm chay trong chánh niệm"><span class="tag">Ảnh minh hoạ</span><figcaption>Cơm chánh niệm</figcaption></figure>
+      <figure><img src="photos/photo-4.svg" alt="Mái chùa và cành lá xuân"><span class="tag">Ảnh minh hoạ</span><figcaption>Chùa Đại Ân</figcaption></figure>
+      <figure><img src="photos/photo-5.svg" alt="Các em nhỏ vui chơi ngoài sân"><span class="tag">Ảnh minh hoạ</span><figcaption>Các em nhỏ</figcaption></figure>
+      <figure><img src="photos/photo-6.svg" alt="Nhóm pháp đàm ngồi thành vòng tròn"><span class="tag">Ảnh minh hoạ</span><figcaption>Pháp đàm và chia sẻ</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:900px){.days{grid-template-columns:1fr}}
+.day{border:1px solid var(--line);border-top:5px solid var(--sun);border-radius:14px;padding:22px;background:var(--paper)}
+.day h3{font-size:1.25rem;font-weight:600}
+.day .sub{color:var(--moss);font-size:.9rem;margin:2px 0 14px}
+.day ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.day li{display:grid;grid-template-columns:3.4rem 1fr;gap:10px;font-size:.95rem;line-height:1.5}
+.day time{font-variant-numeric:tabular-nums;color:var(--blue-ink);font-weight:600}
+.note{margin-top:20px;padding:14px 18px;border-left:4px solid var(--sun);background:var(--paper-2);border-radius:0 10px 10px 0;font-size:.92rem;color:var(--muted)}
+</style>
+<section class="block" id="chuong-trinh">
+  <div class="wrap">
+    <h2>Chương trình dự kiến</h2>
+    <div class="days">
+      <article class="day"><h3>Thứ Bảy, 1/5</h3><p class="sub">Về và an trú</p><ol>
+        <li><time>10:00</time><span>Ghi danh</span></li>
+        <li><time>12:00</time><span>Ăn trưa</span></li>
+        <li><time>13:30</time><span>Thiền buông thư</span></li>
+        <li><time>15:00</time><span>Hướng dẫn tổng quát</span></li>
+        <li><time>16:30</time><span>Tập thể dục, đi bộ</span></li>
+        <li><time>17:30</time><span>Cơm chiều</span></li>
+        <li><time>19:30</time><span>Ngồi thiền, tụng kinh</span></li>
+        <li><time>21:00</time><span>Thực tập im lặng hùng tráng</span></li>
+      </ol></article>
+      <article class="day"><h3>Chủ Nhật, 2/5</h3><p class="sub">Thực tập và chia sẻ</p><ol>
+        <li><time>05:15</time><span>Thức dậy</span></li>
+        <li><time>06:00</time><span>Ngồi thiền, tụng kinh</span></li>
+        <li><time>07:00</time><span>Đi thiền hành</span></li>
+        <li><time>08:00</time><span>Ăn sáng</span></li>
+        <li><time>09:00</time><span>Chấp tác theo gia đình</span></li>
+        <li><time>10:30</time><span>Giải lao và thiền ca</span></li>
+        <li><time>11:00</time><span>Pháp thoại</span></li>
+        <li><time>12:00</time><span>Ăn trưa</span></li>
+        <li><time>13:30</time><span>Thiền buông thư</span></li>
+        <li><time>15:00</time><span>Vấn đáp</span></li>
+        <li><time>16:30</time><span>Tập thể dục, đi bộ hoặc tham vấn</span></li>
+        <li><time>17:30</time><span>Cơm chiều</span></li>
+        <li><time>19:30</time><span>Pháp đàm</span></li>
+        <li><time>21:00</time><span>Thực tập im lặng hùng tráng</span></li>
+      </ol></article>
+      <article class="day"><h3>Thứ Hai, 3/5</h3><p class="sub">Làm mới và chia tay</p><ol>
+        <li><time>05:15</time><span>Thức dậy</span></li>
+        <li><time>06:00</time><span>Ngồi thiền, sám pháp địa xúc</span></li>
+        <li><time>07:00</time><span>Đi thiền hành</span></li>
+        <li><time>08:00</time><span>Ăn sáng</span></li>
+        <li><time>09:00</time><span>Chấp tác theo gia đình</span></li>
+        <li><time>09:30</time><span>Làm mới, tái lập truyền thông (15 phút đầu thiền ca)</span></li>
+        <li><time>11:30</time><span>Chia sẻ cuối khoá</span></li>
+        <li><time>12:00</time><span>Ăn trưa</span></li>
+        <li><time>13:30</time><span>Thiền buông thư</span></li>
+        <li><time>14:30</time><span>Chia tay, hẹn gặp lại</span></li>
+      </ol></article>
+    </div>
+    <p class="note">Thời khoá dựa theo khoá tu tháng 11 năm 2025 và có thể thay đổi. Ban tổ chức sẽ cập nhật thời khoá chính thức và chương trình dành cho các em nhỏ trước ngày khai mạc.</p>
+  </div>
+</section>
+
+<style>
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.info article{padding:22px;border-radius:14px;background:var(--blue-soft)}.info article:nth-child(even){background:var(--paper-2)}
+.info h3{font-size:1.1rem;margin-bottom:8px}
+.info ul{margin:0;padding-left:1.1em;font-size:.95rem}
+.info li{margin-bottom:6px}
+.tbd{display:inline-block;font-size:.78rem;font-weight:600;color:var(--warn);border:1px solid currentColor;border-radius:999px;padding:0 10px;line-height:1.7}
+</style>
+<section class="block" id="thong-tin">
+  <div class="wrap">
+    <h2>Thông tin cần biết</h2>
+    <div class="info">
+      <article><h3>Địa điểm và đi lại</h3><ul>
+        <li>Chùa Đại Ân, Honjo, Saitama.</li>
+        <li>〒367-0224 埼玉県本庄市児玉町高柳668-2</li>
+        <li>Ga gần nhất: JR Kodama, cách chùa 3,5 km.</li>
+        <li>Từ ga Tokyo đến JR Kodama mất khoảng 2,5 giờ (tàu thường) hoặc 1,5 giờ (tàu cao tốc).</li>
+        <li><a href="https://maps.app.goo.gl/aeTEdvEhw8WXaER5A">Xem trên Google Map</a></li>
+        <li>Anh chị lái xe riêng hoặc cần đi nhờ xe có thể ghi vào biểu mẫu để Ban tổ chức sắp xếp.</li></ul></article>
+      <article><h3>Chi phí và hạn đăng ký</h3><ul>
+        <li>Chi phí tham dự: <span class="tbd">Sẽ thông báo</span></li>
+        <li>Hạn chót đăng ký: <span class="tbd">Sẽ thông báo</span></li>
+        <li>Chi phí chỉ bao gồm bữa ăn, điện nước sinh hoạt.</li>
+        <li>Trẻ em và vị thành niên dưới 18 tuổi được miễn phí.</li>
+        <li>Nếu chưa đủ điều kiện, bạn có thể tham gia miễn phí. Hãy để tăng thân hỗ trợ bạn.</li>
+        <li>Nếu có lòng, bạn có thể tuỳ hỷ phát tâm cúng dường để xây dựng tăng thân.</li></ul></article>
+      <article><h3>Gia đình có trẻ nhỏ</h3><ul>
+        <li>Khoá tu chào đón các gia đình có trẻ nhỏ.</li>
+        <li>Các em từ 5 đến 12 tuổi có chương trình riêng do quý Thầy Cô trực tiếp hướng dẫn.</li>
+        <li>Các con từ 13 tuổi trở lên tham gia cùng người lớn.</li>
+        <li>Với các bé dưới 5 tuổi, bố mẹ vui lòng trông và chăm sóc các con.</li></ul></article>
+      <article><h3>Chỗ ngủ và đồ mang theo</h3><ul>
+        <li>Ban tổ chức và nhà chùa sẽ sắp xếp chỗ ngủ, nhưng không đủ chăn mềm. Xin tự mang theo túi ngủ.</li>
+        <li>Buổi tối trời lạnh, xin mang quần áo đủ ấm.</li>
+        <li>Nếu có điều kiện, bạn có thể mang lều để dựng ngủ ngoài sân hoặc trong khuôn viên chùa.</li>
+        <li>Đồ dùng cá nhân, khăn tắm, dép đi trong nhà, thuốc đang dùng.</li></ul></article>
+      <article><h3>Nếp sinh hoạt chung</h3><ul>
+        <li>Các bữa ăn là cơm chay.</li>
+        <li>Giữ im lặng trong giờ thiền và khi ăn.</li>
+        <li>Điện thoại để chế độ im lặng trong giờ thực tập.</li>
+        <li>Cùng giữ gìn chùa và giúp việc chung.</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.join{background:var(--sakura);border-top:0;position:relative;overflow:hidden}.join .wrap{position:relative}
+.join .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.join h2{margin:0 0 8px}
+.join p{margin:0;color:var(--ink)}
+</style>
+<section class="block join" id="dang-ky">
+<div class="wash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div><h2>Đăng ký tham dự</h2><p>Biểu mẫu đăng ký nằm ở trang riêng, mất khoảng ba phút để điền. Hạn chót đăng ký sẽ được thông báo.</p></div>
+    <a class="btn" href="register.html">Mở biểu mẫu đăng ký</a>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:.92rem;background:var(--blue-soft)}
+footer .wrap{display:grid;gap:6px}
+footer strong{color:var(--ink);font-family:var(--display);font-weight:600;font-size:1.05rem}
+</style>
+<footer><div class="wrap">
+  <strong>Khoá tu cho người Việt tại Nhật 2027</strong>
+  <span>Quý Thầy Cô Làng Mai cùng tăng thân Sakura Lotus tổ chức, 1 – 3 tháng 5 năm 2027, chùa Đại Ân, Saitama.</span>
+  <span>Mọi thắc mắc xin liên hệ Tăng thân Sakura Lotus: sakuralotus-bcs@googlegroups.com</span>
+  <span>Cập nhật thêm thông tin trên <a href="https://www.facebook.com/sakura.lotus.sanga">Facebook</a> và <a href="https://www.youtube.com/@TTSakuraLotus">YouTube</a> của tăng thân.</span>
+  <span style="font-family:var(--display);font-style:italic;margin-top:6px">“Sen búp xin tặng người – Một vị Bụt tương lai”</span>
+  <span>Với tất cả thương mến, quý thầy, quý sư cô Làng Mai và tăng thân Sakura Lotus.</span>
+</div></footer>
+
+</body>
+</html>
