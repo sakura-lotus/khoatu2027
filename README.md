@@ -21,6 +21,16 @@ apps-script/        Mã phía máy chủ: Code.gs, appsscript.json
 
 Khi sửa `Code.gs` sau này: Triển khai → Quản lý bản triển khai → bút chì → Phiên bản: Mới → Triển khai.
 
+### Thư xác nhận gửi cho người đăng ký
+
+Sau mỗi đăng ký, người đăng ký nhận một thư có bản sao thông tin của họ. Thư gửi từ tài khoản Google đã triển khai Apps Script, và khi người nhận trả lời thì thư về `sakuralotus-bcs@googlegroups.com`.
+
+- Chạy lại `setup` một lần: script tạo tab `EmailTemplate` trong Sheet (ô A1 là tiêu đề, ô A2 là nội dung, có `{{name}}` và `{{summary}}`).
+- Thay nội dung tiếng Anh mặc định bằng nội dung tiếng Việt trong `apps-script/email-template.vi.txt`.
+- Chỉnh các hằng số đầu `Code.gs` nếu cần: `SEND_CONFIRMATION` (tắt/bật), `MAX_CONFIRMATIONS_PER_DAY` (mặc định 80, vì Gmail thường giới hạn khoảng 100 thư mỗi ngày), `REPLY_TO_EMAIL`.
+- Sau khi sửa, tạo bản triển khai mới. Lần đầu có thể Google hỏi cấp thêm quyền gửi thư.
+- Thư thường vào hộp thư rác lần đầu; trang đã nhắc người đăng ký kiểm tra thư rác.
+
 ## 2. Cấu hình trang
 
 Mở `assets/config.js` và dán URL vào `registrationEndpoint`:
@@ -40,6 +50,18 @@ URL này là địa chỉ công khai, không phải bí mật. Không đưa mậ
 3. Sau 1–2 phút trang có tại `https://<tài-khoản>.github.io/<tên-repo>/`.
 
 Nếu chưa điền `registrationEndpoint`, form vẫn mở được nhưng khi gửi sẽ hiện thông báo kèm nút sao chép thông tin để gửi qua email.
+
+## Xem trước khi chia sẻ link (Facebook, Zalo, LINE...)
+
+Hai trang đã có thẻ Open Graph (tiêu đề, mô tả, ảnh `assets/og-image.png` 1200x630). Địa chỉ ảnh bắt buộc là đường dẫn đầy đủ, nên sau khi biết địa chỉ GitHub Pages, chạy một lần:
+
+```sh
+./set-site-url.sh https://<tài-khoản>.github.io/<tên-repo>/
+```
+
+Rồi commit và push. Nếu không chạy lệnh này, thẻ vẫn chứa địa chỉ giữ chỗ `YOUR-ACCOUNT` và ảnh sẽ không hiện.
+
+Các ứng dụng lưu bộ nhớ đệm bản xem trước. Nếu đã gửi link trước khi sửa, dùng Facebook Sharing Debugger để làm mới; LINE và Zalo thường tự cập nhật sau một thời gian hoặc khi dùng link có thêm `?v=2` ở cuối.
 
 ## Việc cần làm trước khi công bố
 

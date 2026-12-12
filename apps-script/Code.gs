@@ -6,6 +6,17 @@
 // Optional: organizer email that receives a notification for each registration. Leave empty to disable.
 var NOTIFY_EMAIL = '';
 
+// Confirmation email sent to the person who registered.
+var SEND_CONFIRMATION = true;
+var MAX_CONFIRMATIONS_PER_DAY = 80;   // Gmail allows about 100 mails/day via Apps Script; keep headroom.
+var REPLY_TO_EMAIL = 'sakuralotus-bcs@googlegroups.com';
+var SENDER_NAME = 'Sakura Lotus';
+// Subject (A1) and body (A2) are read from this sheet tab so organizers can edit the wording without touching code.
+// Body placeholders: {{name}} and {{summary}}.
+var TEMPLATE_SHEET = 'EmailTemplate';
+var DEFAULT_SUBJECT = 'Registration received: Spring 2027 retreat';
+var DEFAULT_BODY = 'Dear {{name}},\n\nWe have received your registration. A copy of what you sent is below.\n\n{{summary}}\n\nSakura Lotus sangha';
+
 var SHEET_NAME = 'Registrations';
 var HEADERS = [
   'Timestamp', 'Full name', 'Dharma name', 'Email', 'Phone', 'City',
@@ -30,6 +41,13 @@ function doPost(e) {
 /** Run once from the editor to grant permissions and create the header row. */
 function setup() {
   getSheet_();
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss.getSheetByName(TEMPLATE_SHEET)) {
+    var t = ss.insertSheet(TEMPLATE_SHEET);
+    t.getRange('A1').setValue(DEFAULT_SUBJECT);
+    t.getRange('A2').setValue(DEFAULT_BODY);
+    t.setColumnWidth(1, 600);
+  }
   Logger.log('Ready. Spreadsheet: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
 }
 
@@ -58,11 +76,13 @@ function handleRegistration_(d) {
     clean_(d.health, 1000), clean_(d.message, 1500)
   ];
 
+  var canMail = false;
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     getSheet_().appendRow(row);
     if (sid) cache.put('sid:' + sid, '1', 21600);
+    canMail = SEND_CONFIRMATION && takeMailQuota_();
   } finally {
     lock.releaseLock();
   }
@@ -76,7 +96,41 @@ function handleRegistration_(d) {
       // A mail failure must not lose a registration that is already saved.
     }
   }
-  return { ok: true };
+  var mailed = canMail ? sendConfirmation_(name, email, row) : false;
+  return { ok: true, mailed: mailed };
+}
+
+/** Counts confirmation mails per day (Asia/Tokyo) so the public endpoint cannot be used to send unlimited mail. */
+function takeMailQuota_() {
+  var props = PropertiesService.getScriptProperties();
+  var key = 'mail:' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyyMMdd');
+  var n = parseInt(props.getProperty(key), 10) || 0;
+  if (n >= MAX_CONFIRMATIONS_PER_DAY) return false;
+  props.setProperty(key, String(n + 1));
+  return true;
+}
+
+/** Sends the registrant a copy of their registration. Returns true if the mail was handed to the mail service. */
+function sendConfirmation_(name, email, row) {
+  try {
+    var subject = DEFAULT_SUBJECT, body = DEFAULT_BODY;
+    var t = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TEMPLATE_SHEET);
+    if (t) {
+      var a1 = String(t.getRange('A1').getValue() || '').trim();
+      var a2 = String(t.getRange('A2').getValue() || '').trim();
+      if (a1) subject = a1;
+      if (a2) body = a2;
+    }
+    var lines = [];
+    for (var i = 1; i < HEADERS.length; i++) {
+      if (row[i] !== '' && row[i] !== null && row[i] !== undefined) lines.push(HEADERS[i] + ': ' + row[i]);
+    }
+    body = body.split('{{name}}').join(name).split('{{summary}}').join(lines.join('\n'));
+    MailApp.sendEmail({ to: email, subject: subject, body: body, replyTo: REPLY_TO_EMAIL, name: SENDER_NAME });
+    return true;
+  } catch (err) {
+    return false; // The registration is already saved; a mail failure must not turn into an error for the visitor.
+  }
 }
 
 function getSheet_() {

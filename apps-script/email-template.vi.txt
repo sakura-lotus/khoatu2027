@@ -1,0 +1,17 @@
+Nội dung thư xác nhận bằng tiếng Việt. Dán vào tab "EmailTemplate" trong Google Sheet:
+ô A1 là tiêu đề, ô A2 là nội dung. {{name}} và {{summary}} sẽ được tự điền.
+
+----- Ô A1 (tiêu đề) -----
+Đã nhận đăng ký khoá tu mùa Xuân 2027
+
+----- Ô A2 (nội dung) -----
+Kính chào {{name}},
+
+Ban tổ chức đã nhận được đăng ký tham dự Khoá tu mùa Xuân 2027 cho người Việt tại Nhật (1–3/5/2027, chùa Đại Ân, Saitama). Dưới đây là bản sao thông tin anh chị đã gửi:
+
+{{summary}}
+
+Ban tổ chức sẽ liên lạc khi có thông tin về chi phí, hạn đăng ký và thời khoá chính thức. Nếu cần chỉnh sửa, xin trả lời thư này hoặc gửi email đến sakuralotus-bcs@googlegroups.com.
+
+Trân trọng,
+Tăng thân Sakura Lotus
