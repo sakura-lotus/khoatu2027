@@ -8,7 +8,8 @@ var NOTIFY_EMAIL = '';
 
 // Confirmation email sent to the person who registered.
 var SEND_CONFIRMATION = true;
-var MAX_CONFIRMATIONS_PER_DAY = 80;   // Gmail allows about 100 mails/day via Apps Script; keep headroom.
+var CC_EMAIL = 'sakuralotus-bcs@googlegroups.com';   // Copied on every confirmation email. Leave empty to disable.
+var MAX_CONFIRMATIONS_PER_DAY = 45;   // Gmail allows about 100 recipients/day via Apps Script; each confirmation has 2 recipients (to + CC), so keep headroom.
 var REPLY_TO_EMAIL = 'sakuralotus-bcs@googlegroups.com';
 var SENDER_NAME = 'Sakura Lotus';
 // Subject (A1) and body (A2) are read from this sheet tab so organizers can edit the wording without touching code.
@@ -155,7 +156,9 @@ function sendConfirmation_(name, email, fields, order) {
       if (v !== '' && v !== null && v !== undefined) lines.push(EMAIL_CONTENT.LABELS[k] + ': ' + v);
     }
     body = body.split('{{name}}').join(name).split('{{summary}}').join(lines.join('\n'));
-    MailApp.sendEmail({ to: email, subject: subject, body: body, replyTo: REPLY_TO_EMAIL, name: SENDER_NAME });
+    var msg = { to: email, subject: subject, body: body, replyTo: REPLY_TO_EMAIL, name: SENDER_NAME };
+    if (CC_EMAIL) msg.cc = CC_EMAIL;
+    MailApp.sendEmail(msg);
     return true;
   } catch (err) {
     return false; // The registration is already saved; a mail failure must not turn into an error for the visitor.
