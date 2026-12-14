@@ -105,7 +105,6 @@ a{color:var(--lotus)}
 .chips li{padding:4px 14px;border:1px solid var(--sun);border-radius:999px;background:var(--sun-soft);font-size:.9rem}
 .formwrap{max-width:720px;margin:0 auto;padding:8px 20px 64px}
 .formwrap .reg{display:block}
-.rband{margin:0 0 18px;border-radius:16px;overflow:hidden}.rband img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;object-position:50% 60%}
 </style>
 <section class="rhead">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70"/><feGaussianBlur stdDeviation="7"/></filter></svg>
@@ -144,6 +143,7 @@ pre.copy{white-space:pre-wrap;word-break:break-word;background:var(--paper);bord
 .checks.col label{align-items:flex-start}
 .checks.col input{margin-top:3px;flex:none}
 .hint{margin:0;font-size:.88rem;color:var(--muted);max-width:none}
+.checks label.sub{margin-left:30px}
 .fee{margin:0;font-weight:600;color:var(--lotus);max-width:none}
 label.chk{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
 label.chk input{margin-top:3px;flex:none}
@@ -156,12 +156,8 @@ div.f small{font-weight:400;color:var(--muted)}
 [hidden]{display:none!important}
 </style>
 <main class="formwrap" id="dang-ky">
-<figure class="rband"><img src="photos/reg-field.jpg" alt="Thiền sinh đứng thành hàng giữa cánh đồng hoa lúc hoàng hôn" loading="lazy"></figure>
 <form id="regForm" novalidate>
         <div class="intro">
-          <p><strong>Thời gian:</strong> Thứ Bảy 1/5/2027 〜 Thứ Hai 3/5/2027 (thời khoá cụ thể sẽ được cập nhật sau)</p>
-          <p><strong>Địa điểm:</strong> Chùa Đại Ân, Honjo, Saitama<br>〒367-0224 埼玉県本庄市児玉町高柳668-2</p>
-          <p>Ga gần nhất: JR Kodama (cách chùa khoảng 3,5km). Từ ga Tokyo đến JR Kodama mất 2,5 giờ nếu đi tàu thường và 1,5 giờ nếu đi tàu cao tốc.</p>
           <p class="req-note">Các mục có dấu <b>*</b> là bắt buộc.</p>
         </div>
         <fieldset><legend>Thông tin người đăng ký</legend>
@@ -179,20 +175,22 @@ div.f small{font-weight:400;color:var(--muted)}
         </fieldset>
         <fieldset><legend>Thời gian tham gia và chi phí</legend>
           <p class="hint">Trẻ em và vị thành niên dưới 18 tuổi được miễn phí. Nếu chưa đủ điều kiện kinh tế, bạn có thể tham gia miễn phí; xin tích vào ô bên dưới để xác nhận.</p>
-          <label class="chk"><input type="checkbox" name="needSupport"> <span>Tôi cần sự yểm trợ từ Tăng thân</span></label>
+          <label class="chk"><input type="checkbox" name="needSupport"> <span>Tôi không đủ khả năng trả chi phí khoá tu. Tôi cần sự yểm trợ từ tăng thân</span></label>
           <div class="f" role="group" aria-labelledby="lDays"><span id="lDays">Đăng ký thời gian tham gia *</span>
             <div class="checks col">
-              <label><input type="checkbox" name="day" value="Thứ Bảy 1/5"> Thứ Bảy 1/5</label>
-              <label><input type="checkbox" name="day" value="Chủ Nhật 2/5"> Chủ Nhật 2/5</label>
-              <label><input type="checkbox" name="day" value="Thứ Hai 3/5"> Thứ Hai 3/5</label>
+              <label><input type="checkbox" name="allDays" id="allDays" checked> <strong>Cả khoá</strong></label>
+              <label class="sub"><input type="checkbox" name="day" value="Thứ Bảy 1/5" checked> Thứ Bảy 1/5</label>
+              <label class="sub"><input type="checkbox" name="day" value="Chủ Nhật 2/5" checked> Chủ Nhật 2/5</label>
+              <label class="sub"><input type="checkbox" name="day" value="Thứ Hai 3/5" checked> Thứ Hai 3/5</label>
             </div>
             <p class="fee" id="feeLine" aria-live="polite">Chọn các ngày bạn tham gia để xem lệ phí.</p>
             <p class="hint">Lệ phí cho mỗi người từ 18 tuổi trở lên: cả 3 ngày 20,000 yên; 2 ngày 15,000 yên; 1 ngày 5,000 yên.</p>
             <span class="err" id="eDays"></span></div>
           <div class="f" role="group" aria-labelledby="lNight"><span id="lNight">Bạn đăng ký ngủ lại qua đêm ngày nào? *</span>
             <div class="checks col">
-              <label><input type="checkbox" name="night" value="Tối 1/5"> Tối 1/5</label>
-              <label><input type="checkbox" name="night" value="Tối 2/5"> Tối 2/5</label>
+              <label><input type="checkbox" name="allNights" id="allNights" checked> <strong>Cả khoá</strong></label>
+              <label class="sub"><input type="checkbox" name="night" value="Tối 1/5" checked> Tối 1/5</label>
+              <label class="sub"><input type="checkbox" name="night" value="Tối 2/5" checked> Tối 2/5</label>
               <label><input type="checkbox" name="night" value="Không ngủ lại qua đêm"> Không ngủ lại qua đêm</label>
             </div>
             <span class="err" id="eNight"></span></div>
@@ -273,18 +271,34 @@ footer strong{color:var(--ink);font-family:var(--display);font-weight:600;font-s
     var n=checked('day').length, el=document.getElementById('feeLine');
     el.textContent=n?('Lệ phí: '+yen(FEES[n])+' yên cho mỗi người từ 18 tuổi trở lên ('+n+' ngày).'):'Chọn các ngày bạn tham gia để xem lệ phí.';
   }
+  updateFee();
   function toggle(id,on){ document.getElementById(id).hidden=!on; }
   form.addEventListener('change',function(ev){
     var n=ev.target.name;
-    if(n==='day') updateFee();
+    if(n==='allDays'){
+      Array.prototype.forEach.call(form.querySelectorAll('input[name=day]'),function(x){ x.checked=ev.target.checked; });
+      updateFee();
+    }
+    if(n==='day'){
+      var all=form.querySelectorAll('input[name=day]');
+      document.getElementById('allDays').checked=(checked('day').length===all.length);
+      updateFee();
+    }
     if(n==='pickup') toggle('pickupDays',form.elements.pickup.value==='Có');
     if(n==='allergy') toggle('allergyWrap',form.elements.allergy.value==='Có');
     if(n==='volunteer') toggle('volGroups',form.elements.volunteer.value==='Có');
-    if(n==='night'&&ev.target.checked){
-      var none='Không ngủ lại qua đêm';
-      Array.prototype.forEach.call(form.querySelectorAll('input[name=night]'),function(x){
-        if(x!==ev.target&&((ev.target.value===none)||(x.value===none))) x.checked=false;
-      });
+    var none='Không ngủ lại qua đêm';
+    var nightBoxes=Array.prototype.slice.call(form.querySelectorAll('input[name=night]'));
+    if(n==='allNights'){
+      nightBoxes.forEach(function(x){ x.checked=(x.value===none)?false:ev.target.checked; });
+    }
+    if(n==='night'){
+      if(ev.target.checked){
+        nightBoxes.forEach(function(x){
+          if(x!==ev.target&&((ev.target.value===none)||(x.value===none))) x.checked=false;
+        });
+      }
+      document.getElementById('allNights').checked=nightBoxes.every(function(x){ return x.value===none?!x.checked:x.checked; });
     }
   });
 
