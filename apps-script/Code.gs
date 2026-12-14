@@ -12,16 +12,16 @@ var MAX_CONFIRMATIONS_PER_DAY = 80;   // Gmail allows about 100 mails/day via Ap
 var REPLY_TO_EMAIL = 'sakuralotus-bcs@googlegroups.com';
 var SENDER_NAME = 'Sakura Lotus';
 // Subject (A1) and body (A2) are read from this sheet tab so organizers can edit the wording without touching code.
-// Body placeholders: {{name}} and {{summary}}.
+// Body placeholders: {{name}} and {{summary}}. The Vietnamese defaults live in Content.gs.
 var TEMPLATE_SHEET = 'EmailTemplate';
-var DEFAULT_SUBJECT = 'Registration received: Spring 2027 retreat';
-var DEFAULT_BODY = 'Dear {{name}},\n\nWe have received your registration. A copy of what you sent is below.\n\n{{summary}}\n\nSakura Lotus sangha';
+var LEGACY_SUBJECT = 'Registration received: Spring 2027 retreat';
+var FEES_YEN = { 1: 5000, 2: 15000, 3: 20000 };   // Fee per adult by number of days attended.
 
 var SHEET_NAME = 'Registrations';
 var HEADERS = [
-  'Timestamp', 'Full name', 'Dharma name', 'Email', 'Phone', 'City',
-  'Adults', 'Children', 'Children ages', 'Attendance', 'Days', 'Travel',
-  'Sleeping', 'Experience', 'Diet / allergies', 'Health notes', 'Message'
+  'Timestamp', 'Email', 'Full name', 'Birth year', 'Gender', 'Companions', 'Total people', 'Phone',
+  'Needs support', 'Days', 'Fee per adult (yen)', 'Overnight', 'Travel', 'Pickup at station', 'Pickup days',
+  'Food allergy', 'Allergy details', 'Photo consent', 'Volunteer', 'Volunteer groups', 'Acknowledged deadline'
 ];
 
 /** Health check, opened when someone visits the endpoint URL in a browser. */
@@ -38,17 +38,28 @@ function doPost(e) {
   }
 }
 
-/** Run once from the editor to grant permissions and create the header row. */
+/** Run once from the editor to grant permissions and create the header row and the email template tab. */
 function setup() {
   getSheet_();
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (!ss.getSheetByName(TEMPLATE_SHEET)) {
-    var t = ss.insertSheet(TEMPLATE_SHEET);
-    t.getRange('A1').setValue(DEFAULT_SUBJECT);
-    t.getRange('A2').setValue(DEFAULT_BODY);
+  var t = ss.getSheetByName(TEMPLATE_SHEET);
+  if (!t) {
+    t = ss.insertSheet(TEMPLATE_SHEET);
     t.setColumnWidth(1, 600);
+    resetEmailTemplate();
+  } else if (String(t.getRange('A1').getValue() || '').trim() === LEGACY_SUBJECT) {
+    resetEmailTemplate(); // Replace the old English default with the Vietnamese default.
   }
-  Logger.log('Ready. Spreadsheet: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+  Logger.log('Ready. Spreadsheet: ' + ss.getUrl());
+}
+
+/** Overwrites the EmailTemplate tab with the default wording from Content.gs. */
+function resetEmailTemplate() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var t = ss.getSheetByName(TEMPLATE_SHEET) || ss.insertSheet(TEMPLATE_SHEET);
+  t.getRange('A1').setValue(EMAIL_CONTENT.SUBJECT);
+  t.getRange('A2').setValue(EMAIL_CONTENT.BODY);
+  t.getRange('A2').setWrap(true);
 }
 
 function handleRegistration_(d) {
@@ -56,25 +67,43 @@ function handleRegistration_(d) {
   // Honeypot: real visitors never fill this hidden field. Pretend success so bots learn nothing.
   if (d.website) return { ok: true };
 
-  var name = clean_(d.name, 120), email = clean_(d.email, 160), phone = clean_(d.phone, 60);
-  var rawAdults = parseInt(d.adults, 10);
-  if (!name) return { ok: false, error: 'name_required' };
+  var email = clean_(d.email, 160), name = clean_(d.name, 120), phone = clean_(d.phone, 60);
+  var birthYear = parseInt(d.birthYear, 10), total = parseInt(d.total, 10);
+  var gender = clean_(d.gender, 20), travel = clean_(d.travel, 120), pickup = clean_(d.pickup, 20);
+  var allergy = clean_(d.allergy, 20), photo = clean_(d.photo, 200), volunteer = clean_(d.volunteer, 20);
+  var days = list_(d.days, 3), nights = list_(d.nights, 3);
+
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'email_invalid' };
+  if (!name) return { ok: false, error: 'name_required' };
+  if (isNaN(birthYear) || birthYear < 1900 || birthYear > 2100) return { ok: false, error: 'birth_year_invalid' };
+  if (!gender) return { ok: false, error: 'gender_required' };
+  if (isNaN(total) || total < 1) return { ok: false, error: 'total_invalid' };
   if (!phone) return { ok: false, error: 'phone_required' };
-  if (isNaN(rawAdults) || rawAdults < 1) return { ok: false, error: 'adults_invalid' };
+  if (!days.length) return { ok: false, error: 'days_required' };
+  if (!nights.length) return { ok: false, error: 'overnight_required' };
+  if (!travel || !pickup || !allergy || !photo || !volunteer) return { ok: false, error: 'answer_required' };
+  if (d.ack !== true) return { ok: false, error: 'ack_required' };
 
   // Ignore a repeated submission (for example a retry after a slow response).
   var cache = CacheService.getScriptCache();
   var sid = clean_(d.submissionId, 64);
   if (sid && cache.get('sid:' + sid)) return { ok: true };
 
-  var days = Object.prototype.toString.call(d.days) === '[object Array]' ? d.days.slice(0, 3).join(', ') : '';
-  var row = [
-    new Date(), name, clean_(d.dharma, 120), email, phone, clean_(d.city, 120),
-    Math.min(rawAdults, 30), toInt_(d.kids, 0, 30), clean_(d.kidAges, 120), clean_(d.span, 80), clean_(days, 40),
-    clean_(d.travel, 120), clean_(d.sleep, 80), clean_(d.first, 80), clean_(d.diet, 400),
-    clean_(d.health, 1000), clean_(d.message, 1500)
-  ];
+  var fee = FEES_YEN[days.length] || '';
+  var fields = {
+    email: email, name: name, birthYear: birthYear, gender: gender,
+    companions: clean_(d.companions, 1000), total: Math.min(total, 60), phone: phone,
+    needSupport: d.needSupport === true ? EMAIL_CONTENT.YES : '',
+    days: days.join(', '), fee: fee ? String(fee).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' ' + EMAIL_CONTENT.YEN : '', nights: nights.join(', '),
+    travel: travel, pickup: pickup, pickupDays: list_(d.pickupDays, 3).join(', '),
+    allergy: allergy, allergyDetail: clean_(d.allergyDetail, 400), photo: photo,
+    volunteer: volunteer, volGroups: list_(d.volGroups, 3).join(', '), ack: EMAIL_CONTENT.YES
+  };
+  // Column order must match HEADERS (after the timestamp).
+  var order = ['email', 'name', 'birthYear', 'gender', 'companions', 'total', 'phone', 'needSupport', 'days', 'fee',
+    'nights', 'travel', 'pickup', 'pickupDays', 'allergy', 'allergyDetail', 'photo', 'volunteer', 'volGroups', 'ack'];
+  var row = [new Date()];
+  for (var i = 0; i < order.length; i++) row.push(fields[order[i]]);
 
   var canMail = false;
   var lock = LockService.getScriptLock();
@@ -90,13 +119,13 @@ function handleRegistration_(d) {
   if (NOTIFY_EMAIL) {
     try {
       var lines = [];
-      for (var i = 1; i < HEADERS.length; i++) lines.push(HEADERS[i] + ': ' + row[i]);
+      for (var j = 1; j < HEADERS.length; j++) lines.push(HEADERS[j] + ': ' + row[j]);
       MailApp.sendEmail(NOTIFY_EMAIL, 'New retreat registration: ' + name, lines.join('\n'));
     } catch (err) {
       // A mail failure must not lose a registration that is already saved.
     }
   }
-  var mailed = canMail ? sendConfirmation_(name, email, row) : false;
+  var mailed = canMail ? sendConfirmation_(name, email, fields, order) : false;
   return { ok: true, mailed: mailed };
 }
 
@@ -110,20 +139,20 @@ function takeMailQuota_() {
   return true;
 }
 
-/** Sends the registrant a copy of their registration. Returns true if the mail was handed to the mail service. */
-function sendConfirmation_(name, email, row) {
+/** Sends the registrant a copy of their registration, in Vietnamese. Returns true if the mail was handed to the mail service. */
+function sendConfirmation_(name, email, fields, order) {
   try {
-    var subject = DEFAULT_SUBJECT, body = DEFAULT_BODY;
+    var subject = EMAIL_CONTENT.SUBJECT, body = EMAIL_CONTENT.BODY;
     var t = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TEMPLATE_SHEET);
     if (t) {
       var a1 = String(t.getRange('A1').getValue() || '').trim();
       var a2 = String(t.getRange('A2').getValue() || '').trim();
-      if (a1) subject = a1;
-      if (a2) body = a2;
+      if (a1 && a1 !== LEGACY_SUBJECT) { subject = a1; if (a2) body = a2; }
     }
-    var lines = [];
-    for (var i = 1; i < HEADERS.length; i++) {
-      if (row[i] !== '' && row[i] !== null && row[i] !== undefined) lines.push(HEADERS[i] + ': ' + row[i]);
+    var lines = [EMAIL_CONTENT.TITLE, ''];
+    for (var i = 0; i < order.length; i++) {
+      var k = order[i], v = fields[k];
+      if (v !== '' && v !== null && v !== undefined) lines.push(EMAIL_CONTENT.LABELS[k] + ': ' + v);
     }
     body = body.split('{{name}}').join(name).split('{{summary}}').join(lines.join('\n'));
     MailApp.sendEmail({ to: email, subject: subject, body: body, replyTo: REPLY_TO_EMAIL, name: SENDER_NAME });
@@ -156,8 +185,13 @@ function clean_(v, max) {
   return s;
 }
 
-function toInt_(v, min, max) {
-  var n = parseInt(v, 10);
-  if (isNaN(n)) n = min;
-  return Math.max(min, Math.min(max, n));
+/** Returns up to max cleaned strings from an array, or an empty list. */
+function list_(v, max) {
+  if (Object.prototype.toString.call(v) !== '[object Array]') return [];
+  var out = [];
+  for (var i = 0; i < v.length && out.length < max; i++) {
+    var s = clean_(v[i], 80);
+    if (s) out.push(s);
+  }
+  return out;
 }
